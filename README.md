@@ -47,10 +47,6 @@ The Raspberry Pi 5 is the core of the lab. It runs Pi-hole as the network-wide D
 | Complete    | [01 - Pi-hole DNS Sinkhole](./01-pihole-dns-sinkhole)   | Network-wide DNS filtering and DHCP on the Raspberry Pi 5            | Pi-hole, Raspberry Pi OS, Linux, DHCP, DNS  |
 | Complete    | [02 - WireGuard VPN Server](./02-wireguard-vpn-server)  | Encrypted remote access into the home lab, routed through Pi-hole     | WireGuard, Linux, iptables, port forwarding |
 | Complete    | [03 - Cowrie SSH Honeypot](./03-cowrie-honeypot)        | Internet-facing SSH honeypot with a custom threat-intel dashboard    | Cowrie, Python, systemd, log analysis       |
-| Planned     | 04 - Suricata IDS                  | Intrusion detection for suspicious network traffic                    | Suricata, PCAP, rules, alerts               |
-| Planned     | 05 - Centralized SIEM              | Central log collection and dashboards for lab security events         | ELK Stack (Elasticsearch, Logstash, Kibana) |
-| Planned     | 06 - Active Directory Lab          | Windows domain lab for enterprise identity and security               | Windows Server, AD DS, Group Policy         |
-| Planned     | 07 - Zeek Network Monitoring       | Network traffic analysis and protocol logging                        | Zeek, Linux, network logs                   |
 
 ---
 
