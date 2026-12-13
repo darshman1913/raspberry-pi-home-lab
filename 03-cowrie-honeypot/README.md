@@ -1,5 +1,10 @@
 # 03 - Cowrie SSH Honeypot
 
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
+![Linux](https://img.shields.io/badge/-Linux-FCC624?logo=linux&logoColor=black)
+![Honeypot](https://img.shields.io/badge/-SSH%20Honeypot-B71C1C)
+
 ## Project Status
 
 ✅ Production Working
@@ -39,24 +44,13 @@ Cowrie is an SSH/Telnet honeypot that simulates a Linux system. Attackers believ
 
 ## Network Architecture
 
-```text
-Internet
-    |
-    |
-Port 22
-    |
-Verizon CR1000A
-22 → 2222
-    |
-Raspberry Pi 5
-Cowrie Honeypot
-Hostname: ubuntu-server
-    |
-    +----------------+
-    |                |
-JSON Logs      Text Logs
-    |
-Custom Dashboard
+```mermaid
+flowchart TD
+    NET([Internet]) -->|"port 22"| R["Verizon CR1000A Router<br/>22 -> 2222"]
+    R --> HP["Raspberry Pi 5<br/>Cowrie honeypot (ubuntu-server)"]
+    HP --> J[JSON logs]
+    HP --> T[Text logs]
+    J --> DASH["Custom threat-intel dashboard"]
 ```
 
 ---
@@ -466,7 +460,6 @@ sudo -u cowrie -s
 
 Planned improvements:
 
-* Feed Cowrie logs into the ELK Stack (Project 05)
 * Build attack trend visualizations
 * Add GeoIP enrichment
 * Create attacker reputation scoring

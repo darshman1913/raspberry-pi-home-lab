@@ -1,5 +1,10 @@
 # 01 - Pi-hole DNS Sinkhole
 
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![Pi-hole](https://img.shields.io/badge/-Pi--hole-96060C?logo=pi-hole&logoColor=white)
+![Linux](https://img.shields.io/badge/-Linux-FCC624?logo=linux&logoColor=black)
+![DNS & DHCP](https://img.shields.io/badge/-DNS%20%2B%20DHCP-1793D1)
+
 ## Project Status
 
 ✅ Completed
@@ -59,24 +64,15 @@ This was not just a “copy and paste install.” I had to troubleshoot SSH, use
 
 Final working setup:
 
-```text
-                         Internet
-                            |
-                            v
-                Verizon CR1000A Router
-              Router DHCP: Disabled
-              Custom DNS: Not usable
-                            |
-                            v
-        Raspberry Pi 5 - 192.168.1.165
-        Pi-hole DNS + Pi-hole DHCP Server
-        Upstream DNS: Cloudflare 1.1.1.1
-                            |
-          -------------------------------------
-          |           |           |           |
-          v           v           v           v
-   Windows Laptop   Phone     Smart TV    Other Devices
-      Client 1     Client 2   Client 3     Clients 4-5
+```mermaid
+flowchart TD
+    NET([Internet]) --> R["Verizon CR1000A Router<br/>DHCP disabled"]
+    R --> PI["Raspberry Pi 5 - 192.168.1.165<br/>Pi-hole DNS + DHCP"]
+    PI -->|allowed queries| UP["Cloudflare 1.1.1.1<br/>upstream DNS + DNSSEC"]
+    PI --> C1[Windows Laptop]
+    PI --> C2[Phone]
+    PI --> C3[Smart TV]
+    PI --> C4[Other devices]
 ```
 
 ### How DNS Works in This Setup
@@ -825,8 +821,6 @@ Planned improvements:
 * Create local DNS records for home lab services
 * Export Pi-hole query data for analysis
 * Monitor top blocked domains
-* Add WireGuard VPN access to manage the lab remotely
-* Use Pi-hole logs later inside a SIEM project
 * Compare DNS traffic before and after adding more devices
 * Document common blocked domains and false positives
 
@@ -848,4 +842,4 @@ It started as a simple DNS sinkhole install, but became a much better learning e
 
 The final result is a working network-wide DNS filtering system where all home devices route through Pi-hole, and blocked domains like `doubleclick.net` return `0.0.0.0`.
 
-This project gave me a strong foundation for the next home lab projects, including WireGuard VPN, Cowrie honeypot, Suricata IDS, ELK SIEM, Active Directory, and Zeek network monitoring.
+This project gave me a strong foundation for the WireGuard VPN and Cowrie honeypot projects that followed.

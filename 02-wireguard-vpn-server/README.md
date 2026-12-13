@@ -1,5 +1,10 @@
 # 02 - WireGuard VPN Server
 
+![Status](https://img.shields.io/badge/Status-Complete-brightgreen)
+![WireGuard](https://img.shields.io/badge/-WireGuard-88171A?logo=wireguard&logoColor=white)
+![Linux](https://img.shields.io/badge/-Linux-FCC624?logo=linux&logoColor=black)
+![VPN](https://img.shields.io/badge/-Encrypted%20VPN-2E7D32)
+
 ## Project Status
 
 ✅ Completed
@@ -57,34 +62,13 @@ The objectives of this project were:
 
 Final working design:
 
-```text
-                    Internet
-                        |
-                        |
-                Public IP Address
-                        |
-                        |
-                 UDP Port 51820
-                        |
-                        |
-               Verizon CR1000A Router
-                        |
-                        |
-                 192.168.1.165
-               Raspberry Pi 5
-                 WireGuard VPN
-                        |
-                        |
-         -------------------------------
-         |                             |
-         |                             |
-         v                             v
-      Pi-hole                    Home Network
-   DNS Filtering               Internal Devices
-         |
-         |
-         v
-   DNS Responses
+```mermaid
+flowchart TD
+    REMOTE["Remote laptop / iPhone"] -->|encrypted tunnel| NET([Internet])
+    NET -->|UDP 51820| R["Verizon CR1000A Router<br/>port forward to Pi"]
+    R --> PI["Raspberry Pi 5 - 192.168.1.165<br/>WireGuard server (10.0.0.1)"]
+    PI --> DNS["Pi-hole DNS filtering"]
+    PI --> LAN["Home network devices"]
 ```
 
 Remote client flow:
@@ -802,7 +786,6 @@ Planned improvements:
 * Add additional WireGuard clients
 * Create client onboarding documentation
 * Implement VPN monitoring
-* Integrate VPN logs into ELK Stack
 * Create VPN access policies
 * Add multi-site VPN experiments
 * Explore split-tunnel configurations
